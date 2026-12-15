@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ts-bg: #f8fafc;
+    --ts-surface: #ffffff;
+    --ts-surface-muted: #f1f5f9;
+    --ts-border: #e2e8f0;
+    --ts-text: #0f172a;
+    --ts-text-muted: #64748b;
+  }
+
+  .dark {
+    --ts-bg: #090b10;
+    --ts-surface: #11141d;
+    --ts-surface-muted: #181c28;
+    --ts-border: #232838;
+    --ts-text: #f1f5f9;
+    --ts-text-muted: #94a3b8;
+  }
+
+  body {
+    background-color: var(--ts-bg);
+    color: var(--ts-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+.ts-card {
+  background-color: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: 0.875rem;
+}
+
+.ts-surface-muted {
+  background-color: var(--ts-surface-muted);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
